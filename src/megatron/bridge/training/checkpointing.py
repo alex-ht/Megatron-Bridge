@@ -1044,7 +1044,7 @@ def save_checkpoint(
                         else:
                             logger.debug("Failed to plug in the read metadata from the load strategy...")
 
-                if ckpt_cfg.fully_parallel_save:
+                if ckpt_cfg.ckpt_fully_parallel_save:
                     save_strategy = FullyParallelSaveStrategyWrapper(
                         save_strategy,
                         pg_collection.dp_cp,

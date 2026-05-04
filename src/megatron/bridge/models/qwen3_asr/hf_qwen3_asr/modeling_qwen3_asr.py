@@ -993,6 +993,10 @@ class Qwen3ASRThinkerTextModel(Qwen3ASRPreTrainedModel):
         cache_position: Optional[torch.LongTensor] = None,
         **kwargs: Unpack[FlashAttentionKwargs],
     ) -> Union[tuple, BaseModelOutputWithPast]:
+        r"""
+        cache_position (`torch.LongTensor` of shape `(batch_size, sequence_length)`, *optional*):
+            Position ids for the static cache. If not provided, will be automatically generated based on `past_key_values`.
+        """
         if (input_ids is None) ^ (inputs_embeds is not None):
             raise ValueError("You must specify exactly one of input_ids or inputs_embeds")
 
@@ -1184,6 +1188,9 @@ class Qwen3ASRThinkerForConditionalGeneration(Qwen3ASRPreTrainedModelForConditio
             Labels for computing the masked language modeling loss. Indices should either be in `[0, ...,
             config.vocab_size]` or -100 (see `input_ids` docstring). Tokens with indices set to `-100` are ignored
             (masked), the loss is only computed for the tokens with labels in `[0, ..., config.vocab_size]`.
+        cache_position (`torch.LongTensor` of shape `(batch_size, sequence_length)`, *optional*):
+            Indices depicting the position of the cache. This is used to compute the position ids for the new tokens.
+            If not provided, it will be inferred from `input_ids` and `past_key_values`.
         """
 
         if inputs_embeds is None:
